@@ -1,0 +1,114 @@
+🛠 Steps Covered
+1. Setup Electron Project
+
+Initialize with npm init -y
+
+Install Electron:
+
+npm install electron --save-dev
+
+
+Add "start": "electron ." script in package.json.
+
+2. Main Process (main.js)
+
+Creates the BrowserWindow (the app window).
+
+Handles dialog boxes:
+
+showOpenDialog → open file explorer.
+
+showSaveDialog → save file dialog.
+
+Uses Node.js fs module to read/write files.
+
+Listens to IPC events via ipcMain.handle.
+
+3. Preload Script (preload.js)
+
+Acts as a secure bridge between renderer and main.
+
+Uses:
+
+contextBridge.exposeInMainWorld() → expose only safe APIs.
+
+ipcRenderer.invoke() → call async methods in the main process.
+
+Ensures renderer doesn’t have direct Node.js access (safer than nodeIntegration: true).
+
+4. Renderer Process (UI – index.html & renderer.js)
+
+HTML/CSS → UI with buttons and textarea.
+
+Renderer JS:
+
+Calls exposed API (window.electronAPI) from preload.
+
+openFile() → loads file content into textarea.
+
+saveFile(content) → saves textarea content into a new file.
+
+Uses DOM manipulation to update UI. 
+
+📚 Concepts Covered
+🔹 Electron Architecture
+
+One main process (controls lifecycle, windows, OS features).
+
+Many renderer processes (each window’s UI).
+
+Communication via IPC (Inter-Process Communication).
+
+🔹 IPC Communication
+
+ipcMain.handle(channel, fn) → listens in main process.
+
+ipcRenderer.invoke(channel, data) → calls from renderer.
+
+Preload bridges this securely.
+
+🔹 Security (Context Isolation)
+
+By default, require doesn’t work in renderer.
+
+Use contextBridge + preload.js to safely expose APIs.
+
+This prevents malicious scripts from accessing system-level APIs.
+
+🔹 Dialog Module
+
+dialog.showOpenDialog() → lets user pick a file.
+
+dialog.showSaveDialog() → lets user choose save location.
+
+Returns file paths which are used with fs.
+
+🔹 File System Operations
+
+fs.readFileSync(path, "utf-8") → read file contents.
+
+fs.writeFileSync(path, content, "utf-8") → save content to file.
+
+🔹 Frontend UI Basics
+
+textarea → displays and edits file content.
+
+button + JS event listeners (addEventListener) → trigger actions.
+
+alert() → simple success/error feedback.
+
+✅ Summary
+
+This app covers:
+
+Electron main & renderer process separation.
+
+IPC communication using preload (secure bridge).
+
+Dialog module for opening/saving files.
+
+File system access (read/write).
+
+Basic UI handling with HTML, CSS, JS.
+
+Security best practices with contextIsolation + preload.
